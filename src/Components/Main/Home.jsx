@@ -7,6 +7,7 @@ import {
   logoutUser,
   getCurrentUser
 } from "../../Services/AuthService.js";
+import "./Home.css";
 
 // Stateful parent Home 
 const Home = () => {
@@ -63,51 +64,60 @@ const Home = () => {
 
   
 return (
-  <div>
+  <div className="home-page">
     {isLoaded && (
       <>
-        <h1>Notre Dame Football Schedule</h1>
-        < br />
+        <header className="home-header">
+          <h1>Notre Dame Football Schedule</h1>
 
-        {currentUser ? (
-          <button type="button" onClick={handleLogout}>
-              Log Out
+          {currentUser ? (
+            <button type="button" className="home-auth-btn" onClick={handleLogout}>
+                Log Out
+            </button>
+          ) : (
+            <button type="button" className="home-auth-btn" onClick={() => navigate("/login")}>
+                Log In
+            </button>
+          )}
+        </header>
+
+        <div className="home-toolbar">
+          {/* User can input opponent */}
+          <input
+            type="text"
+            className="home-search"
+            placeholder="Search opponent..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+
+          {/* User can select home vs away vs all */}
+          <select
+            className="home-filter"
+            value={locationFilter}
+            onChange={(e) => setLocationFilter(e.target.value)}
+          >
+            <option value="All">All Games</option>
+            <option value="Home">Home</option>
+            <option value="Away">Away</option>
+          </select>
+
+          {/* User can sort by date */}
+          <button className="home-sort-btn" onClick={() => setSortAscending(!sortAscending)}>
+            Sort: {sortAscending ? "Earliest first" : "Latest first"}
           </button>
-      ) : (
-          <button type="button" onClick={() => navigate("/login")}>
-              Log In
-          </button>
-      )}
-            
+        </div>
 
-        {/* User can input opponent */}
-        <input
-          type="text"
-          placeholder="Search opponent..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
+        <section className="home-list">
+          <GameList
+            games={filteredGames}
+            onSelectGame={handleSelectGame}
+          />
+        </section>
 
-        {/* User can select home vs away vs all */}
-        <select
-          value={locationFilter}
-          onChange={(e) => setLocationFilter(e.target.value)}
-        >
-          <option value="All">All Games</option>
-          <option value="Home">Home</option>
-          <option value="Away">Away</option>
-        </select>
-
-        {/* User can sort by date */}
-        <button onClick={() => setSortAscending(!sortAscending)}>
-          Sort: {sortAscending ? "Earliest first" : "Latest first"}
-        </button>
-
-        <GameList
-          games={filteredGames}
-          onSelectGame={handleSelectGame}
-        />
-        <AwayGameMap games={games}/>
+        <section className="home-map">
+          <AwayGameMap games={games}/>
+        </section>
       </>
     )}
   </div>

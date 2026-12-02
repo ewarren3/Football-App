@@ -1,0 +1,201 @@
+.home-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px 64px;
+}
+
+/* ---------- Header banner ---------- */
+.home-header {
+  position: relative;
+  background: var(--nd-navy);
+  border-bottom: 4px solid var(--nd-gold);
+  border-radius: 0 0 16px 16px;
+  padding: 36px 20px 32px;
+  margin: 0 -16px 24px;
+  text-align: center;
+}
+.home-header h1 {
+  color: var(--nd-white);
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  padding-inline: 130px; /* keeps the title clear of the login button */
+}
+.home-auth-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  background: transparent;
+  color: var(--nd-white);
+  border: 2px solid var(--nd-gold);
+}
+.home-auth-btn:hover:not(:disabled) {
+  background: var(--nd-gold);
+  border-color: var(--nd-gold);
+  color: var(--nd-navy);
+}
+
+/* ---------- Search / filter / sort bar ---------- */
+.home-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  background: var(--nd-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.home-search {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.home-filter {
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+.home-sort-btn {
+  flex: 0 0 auto;
+  background: var(--nd-white);
+  color: var(--nd-navy);
+  border: 2px solid var(--nd-navy);
+}
+.home-sort-btn:hover:not(:disabled) {
+  background: var(--nd-cream);
+  border-color: var(--nd-gold);
+}
+
+/* ---------- Game list + map sections ---------- */
+.home-list {
+  margin-bottom: 32px;
+}
+.home-map {
+  background: var(--nd-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ---------- Game cards (rendered by MainList.jsx) ---------- */
+.game-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.game-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  background: var(--nd-white);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--nd-gold);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-left-color 0.15s ease;
+}
+.game-card:hover {
+  transform: translateY(-2px);
+  border-left-color: var(--nd-navy);
+}
+.game-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+.game-logo-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--nd-cream);
+  color: var(--nd-navy);
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+.game-info {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.game-opponent {
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--nd-navy);
+}
+.game-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+.site-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.site-home {
+  background: var(--nd-navy);
+  color: var(--nd-white);
+}
+.site-away {
+  background: var(--nd-white);
+  color: var(--nd-navy);
+  border: 1.5px solid var(--nd-navy);
+}
+.site-neutral {
+  background: var(--nd-gold);
+  color: var(--nd-white);
+}
+.game-details-btn {
+  flex: 0 0 auto;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  .home-header h1 {
+    padding-inline: 0;
+  }
+  .game-card {
+    padding: 12px;
+    gap: 12px;
+  }
+  .game-logo {
+    width: 44px;
+    height: 44px;
+  }
+  .game-opponent {
+    font-size: 1.2rem;
+  }
+  .home-auth-btn {
+    position: static;
+    margin-top: 14px;
+  }
+  .home-filter,
+  .home-sort-btn {
+    flex: 1 1 100%;
+  }
+}

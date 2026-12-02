@@ -1,57 +1,59 @@
+/* ============================================================
+   Notre Dame Football – global styles
+   Change a color here and every page updates.
+   ============================================================ */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  /* Notre Dame brand palette */
+  --nd-navy: #0c2340;
+  --nd-navy-light: #12325d;
+  --nd-gold: #ae9142;
+  --nd-gold-bright: #c99700;
+  --nd-cream: #f6f3ea;
+  --nd-white: #ffffff;
+
+  /* Semantic tokens (original names kept so other CSS files keep working) */
+  --text: #4a5160;
+  --text-h: var(--nd-navy);
+  --bg: #f5f3ee;
+  --border: #e3dfd3;
+  --code-bg: var(--nd-cream);
+  --accent: var(--nd-gold);
+  --accent-bg: rgba(174, 145, 66, 0.12);
+  --accent-border: rgba(174, 145, 66, 0.5);
+  --social-bg: rgba(246, 243, 234, 0.5);
   --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    rgba(12, 35, 64, 0.1) 0 10px 15px -3px, rgba(12, 35, 64, 0.06) 0 4px 6px -2px;
+  --radius: 12px;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: Georgia, 'Times New Roman', serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
+  font: 17px/150% var(--sans);
+  letter-spacing: 0.1px;
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
 
-  @media (max-width: 1024px) {
+@media (max-width: 1024px) {
+  :root {
     font-size: 16px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--bg);
+  border-top: 6px solid var(--nd-gold); /* gold brand stripe across the top */
 }
 
 #root {
@@ -59,42 +61,110 @@ body {
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
 }
 
+/* ---------- Typography ---------- */
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+  font-weight: 700;
+  color: var(--nd-navy);
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+  font-size: 48px;
+  letter-spacing: -1px;
+  line-height: 110%;
+  margin: 32px 0 16px;
 }
 
+h2 {
+  font-size: 26px;
+  line-height: 120%;
+  letter-spacing: -0.2px;
+  margin: 0 0 12px;
+}
+
+h3 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 34px;
+    margin: 20px 0 12px;
+  }
+  h2 {
+    font-size: 21px;
+  }
+}
+
+p {
+  margin: 0 0 8px;
+}
+
+a {
+  color: var(--nd-navy);
+  text-decoration-color: var(--nd-gold);
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--nd-navy-light);
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--nd-white);
+  background: var(--nd-navy);
+  border: 2px solid var(--nd-navy);
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+button:hover:not(:disabled) {
+  background: var(--nd-navy-light);
+  border-color: var(--nd-gold);
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Form fields ---------- */
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--nd-navy);
+  background: var(--nd-white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #8a8f9b;
+}
+
+/* ---------- Keyboard focus (accessibility) ---------- */
+:focus-visible {
+  outline: 3px solid var(--nd-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Code ---------- */
 code,
 .counter {
   font-family: var(--mono);
