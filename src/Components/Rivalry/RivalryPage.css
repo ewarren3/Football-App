@@ -1,0 +1,106 @@
+.rivalry-page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  color: #1a1a1a;
+}
+
+.rivalry-back {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #0c2340;
+  font-weight: 600;
+  text-decoration: none;
+}
+.rivalry-back:hover { text-decoration: underline; }
+
+.rivalry-hero {
+  text-align: center;
+  background: #0c2340;
+  color: #fff;
+  border-radius: 16px;
+  padding: 28px 20px;
+  margin-bottom: 20px;
+  border-bottom: 4px solid #ae9142;
+}
+.rivalry-hero h1 { margin: 12px 0 4px; font-size: 1.8rem; }
+.rivalry-logos { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.rivalry-logos img { height: 80px; width: 80px; object-fit: contain; }
+.rivalry-vs { color: #ae9142; font-weight: 700; text-transform: uppercase; }
+.rivalry-nickname { color: #ae9142; font-weight: 600; margin: 0 0 10px; }
+.rivalry-hook { margin: 0; font-size: 1.05rem; line-height: 1.5; opacity: 0.92; }
+
+.rivalry-card {
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.rivalry-card h2 { margin-top: 0; color: #0c2340; font-size: 1.2rem; }
+.rivalry-card p { line-height: 1.6; }
+
+.rivalry-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.rivalry-stat {
+  background: #f6f3ea;
+  border-left: 4px solid #ae9142;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rivalry-stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b6b6b; }
+.rivalry-stat-value { font-weight: 600; color: #0c2340; }
+
+.rivalry-trophy { background: #fbf8ee; border-color: #ae9142; }
+
+.rivalry-timeline { list-style: none; margin: 0; padding: 0; }
+.rivalry-timeline li {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #eee;
+}
+.rivalry-timeline li:first-child { border-top: none; }
+.rivalry-year {
+  flex: 0 0 56px;
+  font-weight: 700;
+  color: #ae9142;
+  font-size: 1.1rem;
+}
+.rivalry-timeline h3 { margin: 0 0 4px; font-size: 1rem; color: #0c2340; }
+.rivalry-timeline p { margin: 0; }
+
+.rivalry-facts { padding-left: 20px; line-height: 1.6; }
+.rivalry-facts li { margin-bottom: 8px; }
+
+.rivalry-note { font-size: 0.8rem; color: #777; text-align: center; }
+
+/* Card on GameDetails that links here */
+.rivalry-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 16px 20px;
+  background: #0c2340;
+  color: #fff;
+  border-radius: 12px;
+  border-left: 6px solid #ae9142;
+  text-decoration: none;
+}
+.rivalry-link-card:hover { background: #12325d; }
+.rivalry-link-card strong { display: block; font-size: 1.05rem; }
+.rivalry-link-card span { font-size: 0.85rem; opacity: 0.85; }
+.rivalry-link-arrow { color: #ae9142; font-size: 1.5rem;
+
+.rivalry-hero h1 {
+  color: #fff;
+}}

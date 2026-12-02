@@ -1,0 +1,249 @@
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 1rem;
+  max-width: 800px;
+  margin: 1.5rem auto;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  color: #1a1a1a;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.sb-team {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.sb-team-right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.sb-team-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.sb-team-right .sb-team-top {
+  flex-direction: row-reverse;
+}
+
+.sb-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+.sb-score {
+  font-size: 3.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.sb-score.winner {
+  font-weight: 800;
+}
+
+.sb-name {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.sb-rank {
+  color: #6b7280;
+  margin-right: 0.4rem;
+}
+.sb-record {
+  color: #6b7280;
+}
+
+.sb-extras {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sb-team-right .sb-extras {
+  flex-direction: row-reverse;
+}
+.sb-dots {
+  display: flex;
+  gap: 6px;
+}
+.sb-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f0b429;
+}
+.sb-dot.used {
+  background: #d1d5db;
+}
+
+.sb-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+  text-align: center;
+}
+.sb-status {
+  font-weight: 600;
+  color: #6b7280;
+}
+.sb-status.live {
+  color: #2e7d32;
+}
+.sb-down {
+  font-size: 0.95rem;
+}
+.sb-result {
+  font-weight: 700;
+  color: #0c2340;
+}
+
+/* Demo control panel */
+.demo-controls {
+  max-width: 800px;
+  margin: 0.75rem auto;
+  padding: 0.5rem 0.75rem;
+  border: 2px dashed #ae9142;
+  border-radius: 10px;
+}
+.demo-controls h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.demo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.demo-buttons button {
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  border-radius: 5px;
+  border-width: 1px;
+}
+
+/* Narrow screens: each team becomes one tidy row
+   [logo] [name / record / timeouts] ........ [score] */
+@media (max-width: 600px) {
+  .scoreboard {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .sb-team,
+  .sb-team-right {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    column-gap: 0.9rem;
+    row-gap: 0.1rem;
+    align-items: center;
+    text-align: left;
+  }
+
+  /* Let the logo and score join the team's grid instead of their own flex row */
+  .sb-team-top,
+  .sb-team-right .sb-team-top {
+    display: contents;
+  }
+
+  .sb-logo {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+  .sb-name {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .sb-record {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .sb-extras,
+  .sb-team-right .sb-extras {
+    grid-column: 2;
+    grid-row: 3;
+    flex-direction: row;
+  }
+  .sb-score {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    justify-self: end;
+    font-size: 2.8rem;
+  }
+
+  /* Status / result sits between the two team rows */
+  .sb-center {
+    padding: 0.5rem 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+  }
+}
+
+/* Probability bars */
+.sb-bar-row {
+  grid-column: 1 / -1;
+  padding-top: 0.75rem;
+  border-top: 1px solid #eee;
+}
+.pb-title {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.pb-labels {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+.pb-track {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+.pb-fill-nd {
+  background: #0c2340;
+  transition: width 0.6s ease;
+}
+.pb-fill-opp {
+  background: #c1121f;
+  transition: width 0.6s ease;
+}
+.pb-foot {
+  color: #6b7280;
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+/* Prediction panel */
+.prediction-panel {
+  max-width: 800px;
+  margin: 1rem auto;
+  padding: 1rem 1.5rem;
+  background: #fff;
+  color: #1a1a1a;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.prediction-panel h3 {
+  margin: 0;
+}
+.pred-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.pred-error {
+  color: #b91c1c;
+}
