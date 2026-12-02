@@ -41,10 +41,6 @@ const GameChat = ({ gameId, phase = "pregame", ended = false }) => {
                 });
         };
 
-        // Clear messages from the previous game or phase
-        setMessages([]);
-        setError("");
-
         // Load immediately
         loadMessages();
 
@@ -127,12 +123,6 @@ const GameChat = ({ gameId, phase = "pregame", ended = false }) => {
     };
 
 
-        
-
-
-    
-
-    
     return (
         <div className="game-chat">
             <h2>

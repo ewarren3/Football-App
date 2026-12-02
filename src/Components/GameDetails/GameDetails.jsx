@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { getAllGames } from "../../Services/GameModel.js";
 import { fetchLiveScore, createDemoScore } from "../../Services/ScoreService.js";
+import { getCurrentUser } from "../../Services/AuthService.js";
 import GameChat from "../GameChat/GameChat.jsx";
 import Scoreboard from "../Scoreboard/Scoreboard.jsx";
 import DemoControls from "../Scoreboard/DemoControls.jsx";
@@ -24,6 +25,7 @@ function GameDetails() {
     const [game, setGame] = useState(null);
     const [location, setLocation] = useState(null);
     const [score, setScore] = useState(null);
+    const [currentTime, setCurrentTime] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -34,6 +36,13 @@ function GameDetails() {
                     (g) => String(g.id) === gameId
                 );
                 setGame(selectedGame || null);
+
+                // Initialize the scoreboard for the selected game
+                if (demoMode && selectedGame) {
+                    setScore(createDemoScore(selectedGame.get("opponent")));
+                } else {
+                    setScore(null);
+                }
 
                 // Load the full Location object (stadium, city, state)
                 const loc = selectedGame?.get("location");
@@ -51,7 +60,16 @@ function GameDetails() {
                 setError("Unable to load game details.");
                 setIsLoading(false);
             });
-    }, [gameId]);
+    }, [gameId, demoMode]);
+
+    // Update the current time to determine whether kickoff has passed
+    useEffect(() => {
+        const intervalId = setInterval(() => {
+            setCurrentTime(Date.now());
+        }, 30000);
+
+        return () => clearInterval(intervalId);
+    }, []);
 
 
     useEffect(() => {
@@ -83,20 +101,20 @@ function GameDetails() {
 
 
     // Primitive values so these effects don't restart every time the poll above replaces `game`
-    const opponent = game?.get("opponent");
+    //const opponent = game?.get("opponent");
     const gameTime = game?.get("date")?.getTime();
 
     const kickedOff = score
     ? score.state !== "pre"
     : gameTime
-    ? Date.now() >= gameTime
+    ? currentTime === null || currentTime >= gameTime
     : false;
 
-    // DEMO MODE: start a simulated game
-    useEffect(() => {
-        if (!demoMode || !opponent) return;
-        setScore((current) => current ?? createDemoScore(opponent));
-    }, [demoMode, opponent]);
+    // OLD DEMO MODE: start a simulated game
+    //useEffect(() => {
+    //    if (!demoMode || !opponent) return;
+    //    setScore((current) => current ?? createDemoScore(opponent));
+    //}, [demoMode, opponent]);
 
     // LIVE MODE: fetch from ESPN now, then every 15 seconds until the game is final
     useEffect(() => {
@@ -196,6 +214,7 @@ function GameDetails() {
 
             <section className="gd-section">
                 <PredictionPanel
+                    key={`${gameId}-${getCurrentUser()?.id ?? "guest"}`}
                     gameId={gameId}
                     oppName={game.get("opponent")}
                     locked={kickedOff}

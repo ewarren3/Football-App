@@ -62,20 +62,37 @@
 
 .rivalry-timeline { list-style: none; margin: 0; padding: 0; }
 .rivalry-timeline li {
-  display: flex;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 4px;
+  align-items: start;
   padding: 12px 0;
   border-top: 1px solid #eee;
 }
-.rivalry-timeline li:first-child { border-top: none; }
+
 .rivalry-year {
-  flex: 0 0 56px;
+  grid-column: 1;
+  grid-row: 1 / span 2;
   font-weight: 700;
   color: #ae9142;
   font-size: 1.1rem;
 }
-.rivalry-timeline h3 { margin: 0 0 4px; font-size: 1rem; color: #0c2340; }
-.rivalry-timeline p { margin: 0; }
+
+.rivalry-timeline h3 {
+  grid-column: 2;
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: #0c2340;
+}
+
+.rivalry-timeline p {
+  grid-column: 2;
+  margin: 0;
+  text-align: left;
+}
+
+.rivalry-timeline li:first-child { border-top: none; }
 
 .rivalry-facts { padding-left: 20px; line-height: 1.6; }
 .rivalry-facts li { margin-bottom: 8px; }
@@ -96,11 +113,23 @@
   border-left: 6px solid #ae9142;
   text-decoration: none;
 }
-.rivalry-link-card:hover { background: #12325d; }
+.rivalry-link-card:hover,
+.rivalry-link-card:focus-visible {
+  background: #12325d;
+  color: #fff;
+}
+
+.rivalry-link-card:visited {
+  color: #fff;
+}
+
 .rivalry-link-card strong { display: block; font-size: 1.05rem; }
 .rivalry-link-card span { font-size: 0.85rem; opacity: 0.85; }
-.rivalry-link-arrow { color: #ae9142; font-size: 1.5rem;
+.rivalry-link-arrow {
+  color: #ae9142;
+  font-size: 1.5rem;
+}
 
 .rivalry-hero h1 {
   color: #fff;
-}}
+}
