@@ -9,7 +9,7 @@ import "./GameChat.css";
 
 import { getCurrentUser } from "../../Services/AuthService.js";
 
-const GameChat = ({ gameId, phase = "pregame" }) => {
+const GameChat = ({ gameId, phase = "pregame", ended = false }) => {
 
     const [messages, setMessages] = useState([]);
     const [error, setError] = useState("");
@@ -136,7 +136,9 @@ const GameChat = ({ gameId, phase = "pregame" }) => {
     return (
         <div className="game-chat">
             <h2>
-                {phase === "live"
+                {ended
+                    ? "This game has ended, but you can still chat below!"
+                    : phase === "live"
                     ? "The game has started! Chat live with other Notre Dame fans."
                     : "Discuss the upcoming game with other Notre Dame fans!"}
             </h2>

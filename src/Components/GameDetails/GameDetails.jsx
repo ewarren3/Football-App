@@ -148,6 +148,25 @@ function GameDetails() {
         year: "numeric",
     });
 
+    // In demo mode, drive the chat phase from the simulated game.
+    // Otherwise use the chatPhase column from Back4App.
+    const chatPhase =
+        demoMode && score
+            ? score.state === "pre" ? "pregame" : "live"
+            : game.get("chatPhase") || "pregame";
+   
+    // The game is over once the score object reaches the "post" state
+    const gameEnded = score?.state === "post";
+
+        // Who won? Only known once the game is final.
+    const winner = !gameEnded
+        ? null
+        : score.nd.score > score.opp.score
+        ? "nd"
+        : score.opp.score > score.nd.score
+        ? "opp"
+        : "tie";
+
     return (
         <div className="gd-page">
             <button className="gd-back-btn" onClick={() => navigate("/")}>
@@ -173,10 +192,6 @@ function GameDetails() {
                 ) : (
                     <p className="gd-empty">Scoreboard not available for this game yet.</p>
                 )}
-
-                {demoMode && score && (
-                    <DemoControls score={score} setScore={setScore} />
-                )}
             </section>
 
             <section className="gd-section">
@@ -184,9 +199,16 @@ function GameDetails() {
                     gameId={gameId}
                     oppName={game.get("opponent")}
                     locked={kickedOff}
+                    ended={gameEnded}
+                    winner={winner}
                 />
+
+                {demoMode && score && (
+                    <DemoControls score={score} setScore={setScore} />
+                )}
             </section>
 
+            
             <Link
                 className="rivalry-link-card"
                 to={`/games/${gameId}/history${searchParams.get("demo") === "true" ? "?demo=true" : ""}`}
@@ -215,9 +237,10 @@ function GameDetails() {
 
             <section className="gd-section gd-chat">
                 <GameChat
-                    key={`${gameId}-${game.get("chatPhase") || "pregame"}`}
+                    key={`${gameId}-${chatPhase}`}
                     gameId={gameId}
-                    phase={game.get("chatPhase") || "pregame"}
+                    phase={chatPhase}
+                    ended={gameEnded}
                 />
             </section>
         </div>

@@ -9,7 +9,7 @@ import {
 import ProbabilityBar from "./ProbabilityBar.jsx";
 import "./Scoreboard.css";
 
-function PredictionPanel({ gameId, oppName, locked }) {
+function PredictionPanel({ gameId, oppName, locked, ended = false, winner = null }) {
     const userId = getCurrentUser()?.id;
 
     const [myPick, setMyPick] = useState(null);
@@ -77,26 +77,35 @@ function PredictionPanel({ gameId, oppName, locked }) {
 
     return (
         <div className="prediction-panel">
-            <h3>Who wins?</h3>
+            {!locked && <h3>Who wins?</h3>}
 
             {total > 0 ? (
                 <ProbabilityBar
-                    title="What users think"
+                    title={locked ? "What Notre Dame fans thought" : "What users think"}
                     ndPct={ndPct}
                     oppLabel={oppName}
                     footnote={`${total} prediction${total === 1 ? "" : "s"}`}
                 />
             ) : (
-                <p>No predictions yet. Be the first!</p>
+                !locked && <p>No predictions yet. Be the first!</p>
             )}
 
             {myPick ? (
-                <p>Your pick: <strong>{labelFor(myPick)}</strong> (locked in)</p>
+                <p>
+                    Your pick: <strong>{labelFor(myPick)}</strong>{" "}
+                    {ended && winner && winner !== "tie"
+                        ? myPick === winner
+                            ? "✅ You called it!"
+                            : "❌ Not this time."
+                        : "(locked in)"}
+                </p>
             ) : !userId ? (
                 <p><Link to="/login">Log in</Link> to make your prediction.</p>
             ) : locked ? (
-                <p>Predictions are closed. The game has started.</p>
-            ) : (
+                <p>
+                    Predictions are closed.{" "}
+                    {ended ? "This game has ended." : "The game has started."}
+                </p>            ) : (
                 <div className="pred-buttons">
                     <button onClick={() => handlePick("nd")} disabled={isSaving}>
                         Notre Dame
