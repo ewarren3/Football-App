@@ -1,11 +1,7 @@
 // This component handles user login functionality, including form input handling, submission, and error display. It uses React hooks for state management and navigation.
 
 import { Link, useNavigate } from "react-router-dom";
-import {
-    loginUser,
-    logoutUser,
-    getCurrentUser
-} from "../../Services/AuthService.js";
+import { loginUser } from "../../Services/AuthService.js";
 import { useState } from "react";
 
 // Auth login only needsan email and a password
@@ -42,17 +38,6 @@ function AuthLogin() {
             });
     };
 
-    const handleLogout = () => {
-        logoutUser()
-            .then(() => {
-                console.log("Logout sucessful",);
-                navigate("/login", { replace: true });
-            })
-            .catch((error) => {
-                console.log("Logout failed:", error.message);
-            });
-    };
-
     return (
         <div>
             <h1>Notre Dame Football Login</h1>
@@ -86,11 +71,8 @@ function AuthLogin() {
             </form>
             {error && <p role="alert">{error}</p>}
 
-            {/* <button type="button" onClick={handleLogout}>Log Out</button> */}
-
-
             <p>
-                Dont't have an account? <Link to="/register">Register Here</Link>
+                Don't have an account? <Link to="/register">Register Here</Link>
             </p>
         </div>
     );

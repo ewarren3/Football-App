@@ -16,17 +16,36 @@ function PredictionPanel({ gameId, oppName, locked, ended = false, winner = null
     const [counts, setCounts] = useState({ nd: 0, opp: 0 });
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState(null);
-
-    // Load this user's pick, if they have one
+    const [isLoadingPick, setIsLoadingPick] = useState(Boolean(userId));
+    // Load the current user's prediction for this game
     useEffect(() => {
-        if (!userId) {
-            setMyPick(null);
-            return;
-        }
+        if (!userId) return;
+
+        let cancelled = false;
+
         getMyPrediction(gameId)
-            .then(setMyPick)
-            .catch((err) => console.error("Failed to load your pick:", err.message));
+            .then((result) => {
+                if (!cancelled) {
+                    setMyPick(result);
+                }
+            })
+            .catch((err) => {
+                if (!cancelled) {
+                    console.error("Failed to load your pick:", err.message);
+                    setError("Unable to load your prediction.");
+                }
+            })
+            .finally(() => {
+                if (!cancelled) {
+                    setIsLoadingPick(false);
+                }
+            });
+
+        return () => {
+            cancelled = true;
+        };
     }, [gameId, userId]);
+
 
     // Load everyone's picks now, then refresh every 15 seconds
     useEffect(() => {
@@ -90,7 +109,11 @@ function PredictionPanel({ gameId, oppName, locked, ended = false, winner = null
                 !locked && <p>No predictions yet. Be the first!</p>
             )}
 
-            {myPick ? (
+            {isLoadingPick ? (
+                <p>Loading your prediction...</p>
+            ) : error ? (
+                <p className="pred-error" role="alert">{error}</p>
+            ) : myPick ? (
                 <p>
                     Your pick: <strong>{labelFor(myPick)}</strong>{" "}
                     {ended && winner && winner !== "tie"
@@ -115,8 +138,6 @@ function PredictionPanel({ gameId, oppName, locked, ended = false, winner = null
                     </button>
                 </div>
             )}
-
-            {error && <p className="pred-error">{error}</p>}
         </div>
     );
 }
