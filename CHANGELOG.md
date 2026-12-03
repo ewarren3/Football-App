@@ -2,6 +2,29 @@
 
 All notable changes to the Notre Dame Football Schedule application are documented here.
 
+## 0.4.0
+
+## [Feature 6] — Live Game Experience, Community, and Styling
+
+### Added
+- Created an `AwayGameMap` component using `react-simple-maps` that plots away and neutral-site games on a US map, using each game's Location latitude and longitude. Away games use gold markers and neutral-site games use navy markers, with a legend. Clicking a marker opens a stadium card with a link to that game's details page.
+- Created a `GameChat` component with a separate discussion for each game and each phase (pregame or live), backed by a new `ChatModel.js` that reads and saves chat messages in Back4App. The chat checks for new comments every 5 seconds.
+- Added chat community guidelines. A modal appears the first time a user clicks into the comment box, and the agreement is saved on the user's Parse account so it only appears once.
+- Added a live scoreboard to the game details page. `ScoreService.js` loads scores from ESPN's public scoreboard, and the `Scoreboard` component shows logos, rankings, records, timeouts, possession, down and distance, and the final result.
+- Added a win probability bar to the live scoreboard.
+- Added a demo mode (`?demo=true` or `VITE_DEMO_MODE=true`) with a `DemoControls` panel that simulates a live game, including kickoff, scoring plays, possession changes, quarters, and a final score.
+- Created fan predictions. A new `Prediction` class and `PredictionModel.js` store each user's pick for the winner. The `PredictionPanel` and `ProbabilityBar` components show a "What users think" bar built from everyone's picks.
+- Added a rivalry history page at `/games/:gameId/history`, reached from a "Learn more about the rivalry / history" card on the game details page. It shows series record, trophy, defining moments, and facts for all 12 opponents, using a new `rivalryData.js` file.
+- Added Notre Dame styling with navy and gold, using shared CSS variables in `index.css`. Added new style sheets for `Home`, `GameDetails`, and `RivalryPage`, with a matching update to the scoreboard styles.
+
+### Changed
+- Restricted chatting and predicting to signed-in users. Logged-out visitors can read the chat and see prediction totals, and they see a prompt to log in.
+- Locked predictions when a game kicks off and made each pick final. After the game ends, the panel shows whether the user's pick was correct.
+- The chat heading now changes with the game phase. In demo mode the phase follows the simulated game, and the heading changes again when the game ends.
+- Restyled the schedule page. `MainList` now shows each game as a card with the opponent's logo, date, and a Home, Away, or Neutral badge.
+- Updated `Home` and `GameDetails` with new layouts and class names, and added the new route to `Components.jsx`.
+- Updated the game details page to poll ESPN scores while a game is in progress and stop once it is final.
+
 ## 0.3.0
 
 ## [Feature 5] — Authentication and Protected Routes
